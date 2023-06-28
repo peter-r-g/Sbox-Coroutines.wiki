@@ -18,6 +18,16 @@ Pauses a coroutine until the next tick.
 ```cs
 yield return new WaitForNextTick() // Waits until the next tick.
 ```
+## WaitForNextFrameOrTick
+Pauses a coroutine until the next frame or tick. This will prefer frame and fall back on tick when it is not available.
+```cs
+yield return new WaitForNextFrameOrTick() // Waits until the next frame, if this is the server then it will wait for next tick.
+```
+## WaitForNextSimulate
+Pauses a coroutine until the next input simulation of a client.
+```cs
+yield return new WaitForNextSimulate( Game.LocalClient ) // Waits for the local clients next input simulation.
+```
 ## WaitForSeconds
 Pauses a coroutine until a specified amount of seconds have passed.
 This is affected by `Game.TimeScale`.
