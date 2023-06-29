@@ -7,3 +7,7 @@ Execution strategies define a way for coroutines to tick their blocking state an
   * On every client game frame.
 * Simulate
   * On any client's input simulation.
+
+### Simulate
+When it comes to the `Simulate` strategy, you will need to invoke `Coroutine.Simulate( IClient )` in your games simulate method. If you do not do this, no coroutines with the `Simulate` strategy will be updated.
+You can access the client that is currently being simulated with `Coroutine.SimulatedClient`.
