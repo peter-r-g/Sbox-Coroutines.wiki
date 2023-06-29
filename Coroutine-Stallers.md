@@ -50,5 +50,16 @@ Pauses a coroutine until another coroutine is completed.
 ```cs
 yield return new WaitForCoroutine( Coroutine.Start( SomeOtherCoroutine ) ) // Waits until `SomeOtherCoroutine` completes.
 ```
+## WaitForTask
+Pauses a coroutine until an asynchronous task completes.
+```cs
+var task = GetTask();
+yield return new WaitForTask( task );
+
+async Task GetTask()
+{
+  await GameTask.Delay( 10000 );
+}
+```
 ## Custom
 You can define your own stallers by creating a type that implements `ICoroutineStaller`.
