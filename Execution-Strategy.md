@@ -1,3 +1,5 @@
+NOTE: This page applies to the library during the entity system. This will be re-written eventually.
+
 Execution strategies define a way for coroutines to tick their blocking state and continue execution. As of right now, there are two options:
 * Preserve
   * Will preserve the last option used. Defaults to Tick if there was no previous option.
